@@ -1,0 +1,15 @@
+# Archivos generados
+target/
+.git/
+.github/
+.idea/
+.vscode/
+
+# Configuracion local
+.env
+.env.*
+run-local.ps1
+
+# Archivos temporales
+*.log
+*.tmp

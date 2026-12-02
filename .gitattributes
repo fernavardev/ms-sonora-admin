@@ -1,0 +1,7 @@
+/mvnw text eol=lf
+*.cmd text eol=crlf
+
+# Linux deployment files
+*.sh text eol=lf
+Dockerfile text eol=lf
+mvnw text eol=lf
