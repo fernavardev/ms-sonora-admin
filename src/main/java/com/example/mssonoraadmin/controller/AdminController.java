@@ -29,6 +29,15 @@ public class AdminController {
         return ResponseEntity.noContent().build();
     }
 
+    @PutMapping("/publicaciones/{id}/desbanear")
+    public ResponseEntity<Void> desbanearPublicacion(
+            @PathVariable Long id,
+            @RequestHeader(value = "X-Rol", required = false) String rol) {
+
+        adminService.desbanearPublicacion(id, rol);
+        return ResponseEntity.noContent().build();
+    }
+
     @DeleteMapping("/comentarios/{id}")
     public ResponseEntity<Void> eliminarComentario(
             @PathVariable Long id,

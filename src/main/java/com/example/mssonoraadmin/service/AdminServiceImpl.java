@@ -43,6 +43,15 @@ public class AdminServiceImpl implements AdminService {
 
     @Override
     public void banearPublicacion(Long id, String rol) {
+        cambiarEstadoBaneo(id, rol, true);
+    }
+
+    @Override
+    public void desbanearPublicacion(Long id, String rol) {
+        cambiarEstadoBaneo(id, rol, false);
+    }
+
+    private void cambiarEstadoBaneo(Long id, String rol, boolean baneado) {
 
         validarAdministrador(rol);
 
@@ -57,7 +66,7 @@ public class AdminServiceImpl implements AdminService {
                 publicacion.categoria(),
                 publicacion.titulo(),
                 publicacion.contenido(),
-                true);
+                baneado);
 
         publicacionesClient.put()
                 .uri("/api/publicaciones/{id}", id)
@@ -65,7 +74,7 @@ public class AdminServiceImpl implements AdminService {
                 .retrieve()
                 .toBodilessEntity();
 
-        logger.info("Publicacion baneada con ID: {}", id);
+        logger.info("Publicacion ID: {}, baneado: {}", id, baneado);
     }
 
     @Override
