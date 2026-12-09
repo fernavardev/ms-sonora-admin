@@ -1,0 +1,227 @@
+{
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "type":  "string",
+                         "value":  "http://localhost:8082"
+                     },
+                     {
+                         "key":  "usuarioId",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "publicacionId",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "comentarioId",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "rol",
+                         "type":  "string",
+                         "value":  "ADMIN"
+                     }
+                 ],
+    "event":  [
+                  {
+                      "script":  {
+                                     "exec":  [
+                                                  "const raw = pm.request.url.toString() + \" \" + (pm.request.body ? pm.request.body.raw || \"\" : \"\");",
+                                                  "const keys = [...raw.matchAll(/\\{\\{(\\w+Id)\\}\\}/g)].map(m =\u003e m[1]);",
+                                                  "const invalid = keys.filter(k =\u003e !/^[1-9]\\d*$/.test(String(pm.variables.get(k) || \"\")));",
+                                                  "if (invalid.length) {",
+                                                  "    console.error(\"Identificadores pendientes: \" + invalid.join(\", \"));",
+                                                  "    pm.execution.skipRequest();",
+                                                  "}"
+                                              ],
+                                     "type":  "text/javascript"
+                                 },
+                      "listen":  "prerequest"
+                  }
+              ],
+    "info":  {
+                 "description":  "Coleccion SONORA para comprobacion local. Ejecutar las solicitudes individualmente y utilizar solo identificadores de registros de prueba.",
+                 "name":  "SONORA - Administracion",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/admin/health",
+                                     "header":  [
+
+                                                ]
+                                 },
+                     "name":  "Health",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027HTTP 200\u0027, function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "PUT",
+                                     "url":  "{{baseUrl}}/api/admin/publicaciones/{{publicacionId}}/banear",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-Rol",
+                                                        "value":  "{{rol}}"
+                                                    }
+                                                ]
+                                 },
+                     "name":  "Banear publicacion",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027HTTP 204\u0027, function () {",
+                                                                   "    pm.response.to.have.status(204);",
+                                                                   "});"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "PUT",
+                                     "url":  "{{baseUrl}}/api/admin/publicaciones/{{publicacionId}}/desbanear",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-Rol",
+                                                        "value":  "{{rol}}"
+                                                    }
+                                                ]
+                                 },
+                     "name":  "Desbanear publicacion",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027HTTP 204\u0027, function () {",
+                                                                   "    pm.response.to.have.status(204);",
+                                                                   "});"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "url":  "{{baseUrl}}/api/admin/comentarios/{{comentarioId}}",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-Rol",
+                                                        "value":  "{{rol}}"
+                                                    }
+                                                ]
+                                 },
+                     "name":  "Eliminar comentario",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027HTTP 204\u0027, function () {",
+                                                                   "    pm.response.to.have.status(204);",
+                                                                   "});"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "PUT",
+                                     "url":  "{{baseUrl}}/api/admin/usuarios/{{usuarioId}}/moderador",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-Rol",
+                                                        "value":  "{{rol}}"
+                                                    }
+                                                ]
+                                 },
+                     "name":  "Convertir moderador",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027HTTP 204\u0027, function () {",
+                                                                   "    pm.response.to.have.status(204);",
+                                                                   "});"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "url":  "{{baseUrl}}/api/admin/usuarios/{{usuarioId}}",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-Rol",
+                                                        "value":  "{{rol}}"
+                                                    }
+                                                ]
+                                 },
+                     "name":  "Eliminar usuario",
+                     "event":  [
+                                   {
+                                       "script":  {
+                                                      "exec":  [
+                                                                   "pm.test(\u0027HTTP 204\u0027, function () {",
+                                                                   "    pm.response.to.have.status(204);",
+                                                                   "});"
+                                                               ],
+                                                      "type":  "text/javascript"
+                                                  },
+                                       "listen":  "test"
+                                   }
+                               ],
+                     "response":  [
+
+                                  ]
+                 }
+             ],
+    "auth":  {
+                 "type":  "noauth"
+             }
+}
